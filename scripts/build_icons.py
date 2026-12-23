@@ -11,6 +11,8 @@ SIZE = 1024
 TARGET_OPTICAL_SIZE = 0.705
 MAX_EXTENT = 0.92
 TARGET_CENTER = (0.5, 0.497)
+ICNS_SIZES = (32, 64, 128, 256, 512)
+ICO_SIZES = (16, 24, 32, 48, 64, 128, 256)
 
 
 def resize_alpha(image, size):
@@ -43,8 +45,10 @@ def normalize(image):
 def main():
     png_dir = ROOT / 'png'
     icns_dir = ROOT / 'icns'
+    ico_dir = ROOT / 'ico'
     png_dir.mkdir(exist_ok=True)
     icns_dir.mkdir(exist_ok=True)
+    ico_dir.mkdir(exist_ok=True)
     catalog = json.loads((ROOT / 'catalog.json').read_text())
     for item in catalog:
         original = Image.open(ROOT / 'sources' / f"{item['source']}.png").convert('RGBA')
@@ -52,8 +56,13 @@ def main():
         balanced, scale = normalize(original)
         slug = item['slug']
         balanced.save(png_dir / f'{slug}.png')
-        reps = [resize_alpha(balanced, size) for size in (32, 64, 128, 256, 512)]
-        balanced.save(icns_dir / f'{slug}.icns', append_images=reps)
+        resized = {size: resize_alpha(balanced, size) for size in sorted(set(ICNS_SIZES) | set(ICO_SIZES))}
+        balanced.save(icns_dir / f'{slug}.icns', append_images=[resized[size] for size in ICNS_SIZES])
+        balanced.save(
+            ico_dir / f'{slug}.ico',
+            sizes=[(size, size) for size in ICO_SIZES],
+            append_images=[resized[size] for size in ICO_SIZES],
+        )
         print(f'{slug:18} {scale - 1:+.1%} (scale {scale:.3f})')
 
 
