@@ -1,0 +1,82 @@
+[
+  {
+    "name": "VS Code",
+    "slug": "vscode",
+    "source": "vscode"
+  },
+  {
+    "name": "Cherry Studio",
+    "slug": "cherry-studio",
+    "source": "cherry-studio"
+  },
+  {
+    "name": "OpenCode",
+    "slug": "opencode",
+    "source": "opencode"
+  },
+  {
+    "name": "DeepSeek Harness",
+    "slug": "deepseek-harness",
+    "source": "deepseek-harness"
+  },
+  {
+    "name": "ZCode",
+    "slug": "zcode",
+    "source": "zcode"
+  },
+  {
+    "name": "Antigravity",
+    "slug": "antigravity",
+    "source": "antigravity"
+  },
+  {
+    "name": "Gemini",
+    "slug": "gemini",
+    "source": "gemini"
+  },
+  {
+    "name": "ChatGPT",
+    "slug": "chatgpt",
+    "source": "chatgpt"
+  },
+  {
+    "name": "Kimi",
+    "slug": "kimi",
+    "source": "kimi"
+  },
+  {
+    "name": "Kimi Code",
+    "slug": "kimi-code",
+    "source": "kimi-code"
+  },
+  {
+    "name": "MiniMax Code",
+    "slug": "minimax-code",
+    "source": "minimax-code"
+  },
+  {
+    "name": "WorkBuddy AI",
+    "slug": "workbuddy-ai",
+    "source": "workbuddy"
+  },
+  {
+    "name": "WorkBuddy",
+    "slug": "workbuddy",
+    "source": "workbuddy"
+  },
+  {
+    "name": "T3 Code",
+    "slug": "t3-code",
+    "source": "t3-code"
+  },
+  {
+    "name": "Notion",
+    "slug": "notion",
+    "source": "notion"
+  },
+  {
+    "name": "Open Design",
+    "slug": "open-design",
+    "source": "open-design"
+  }
+]
