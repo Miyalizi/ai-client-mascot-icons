@@ -1,0 +1,35 @@
+name: MITNC-1.0 License Check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mitnc-license-check:
+    name: Verify MITNC-1.0 compliance
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Optional: uncomment if your self-hosted runner image does not pre-install Python 3.8+
+      # - name: Set up Python
+      #   uses: actions/setup-python@v5
+      #   with:
+      #     python-version: "3.12"
+
+      - name: Run MITNC-1.0 license check
+        run: |
+          python3 scripts/check_mitnc.py \
+            --repo . \
+            --license-file LICENSE \
+            --expected-holder "Miyalizi"
+          # Optional repository-specific flags (append `\` above and uncomment as needed):
+          #   --expected-holder "Your Verified Copyright Holder"
+          #   --require-robots public/robots.txt
+          #   --preserve THIRD_PARTY_LICENSE
+          #   --ignore-path path/to/vendored
